@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Khan Cloth - Premium traditional and contemporary fabric collection. Discover authentic craftsmanship and timeless designs.">
+    <meta name="theme-color" content="#1a1a1a">
+
+    <!-- Open Graph for social sharing -->
+    <meta property="og:title" content="Khan Cloth - Premium Fabric Collection">
+    <meta property="og:description" content="Discover authentic craftsmanship and timeless designs with Khan Cloth">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1566150905458-1bf049841aea?w=1200&h=630&fit=crop">
+    <meta property="og:url" content="https://khanclothe.com">
+
+    <title>Khan Cloth - Premium Fabric Collection</title>
+
+    <!-- External stylesheets -->
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Critical CSS inline for faster FCP -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #8B4513;
+            --primary-dark: #654321;
+            --secondary: #D4A574;
+            --text-dark: #1a1a1a;
+            --text-light: #666;
+            --bg-light: #f9f7f3;
+            --border: #e0dcd6;
+            --spacing-xs: 0.5rem;
+            --spacing-sm: 1rem;
+            --spacing-md: 2rem;
+            --spacing-lg: 3rem;
+            --spacing-xl: 4rem;
+        }
+
+        body {
+            font-family: 'Georgia', 'Garamond', serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            background: #fff;
+        }
+
+        /* Typography */
+        h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: var(--spacing-md);
+        }
+
+        h2 {
+            font-size: clamp(1.75rem, 4vw, 2.5rem);
+            font-weight: 700;
+            margin-bottom: var(--spacing-md);
+            color: var(--primary-dark);
+        }
+
+        h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        p {
+            color: var(--text-light);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        /* Navigation */
+        nav {
+            background: var(--text-dark);
+            color: #fff;
+            padding: var(--spacing-sm) var(--spacing-md);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: var(--spacing-md);
+            max-width: 1200px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+            padding: var(--spacing-xs) 0;
+        }
+
+        nav a:hover,
+        nav a:focus {
+            color: var(--secondary);
+            outline: none;
+        }
+
+        /* Buttons */
+        button, .btn {
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            font-size: 1rem;
+            font-family: inherit;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: background 0.3s, transform 0.2s;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: 600;
+        }
+
+        button:hover, .btn:hover,
+        button:focus, .btn:focus {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            outline: 2px solid var(--secondary);
+            outline-offset: 2px;
+        }
+
+        button.secondary, .btn.secondary {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        button.secondary:hover, .btn.secondary:hover {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-md);
+        }
+
+        /* Header/Hero Section */
+        header {
+            background: linear-gradient(135deg, #2a2a2a 0%, #1a1a1a 100%);
+            color: #fff;
+            padding: var(--spacing-xl) var(--spacing-md);
+            text-align: center;
+        }
+
+        header .container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--spacing-lg);
+            align-items: center;
+        }
+
+        @media (min-width: 768px) {
+            header .container {
+                grid-template-columns: 1fr 1fr;
+                text-align: left;
+            }
+        }
+
+        .hero-content h1 {
+            color: #fff;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .hero-content p {
+            color: #ddd;
+            font-size: 1.1rem;
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .hero-image {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            object-fit: cover;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        /* Main content */
+        main {
+            padding: var(--spacing-xl) var(--spacing-md);
+        }
+
+        section {
+            margin-bottom: var(--spacing-xl);
+        }
+
+        section h2 {
+            text-align: center;
+            margin-bottom: var(--spacing-lg);
+        }
+
+        /* Features Grid */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .feature-card {
+            background: var(--bg-light);
+            padding: var(--spacing-lg);
+            border-radius: 8px;
+            border-left: 4px solid var(--primary);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        .feature-card h3 {
+            color: var(--primary);
+        }
+
+        /* Product Grid */
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-lg);
+        }
+
+        .product-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: box-shadow 0.3s, transform 0.3s;
+        }
+
+        .product-card:hover {
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            transform: translateY(-3px);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: var(--spacing-md);
+        }
+
+        .product-info h3 {
+            color: var(--text-dark);
+        }
+
+        .product-info p {
+            margin-bottom: var(--spacing-md);
+        }
+
+        /* Testimonials */
+        .testimonials {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--spacing-lg);
+        }
+
+        .testimonial {
+            background: var(--bg-light);
+            padding: var(--spacing-lg);
+            border-radius: 8px;
+            border-top: 3px solid var(--secondary);
+        }
+
+        .testimonial p {
+            font-style: italic;
+            margin-bottom: var(--spacing-md);
+            color: var(--text-dark);
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: #fff;
+            padding: var(--spacing-xl) var(--spacing-md);
+            border-radius: 8px;
+            text-align: center;
+            margin: var(--spacing-xl) 0;
+        }
+
+        .cta-section h2 {
+            color: #fff;
+        }
+
+        .cta-section p {
+            color: #f0f0f0;
+            margin-bottom: var(--spacing-lg);
+            font-size: 1.1rem;
+        }
+
+        .cta-section button {
+            background: #fff;
+            color: var(--primary);
+            font-weight: 700;
+            padding: 1rem 2rem;
+            font-size: 1.05rem;
+        }
+
+        .cta-section button:hover {
+            background: var(--secondary);
+            outline-color: var(--primary);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--text-dark);
+            color: #fff;
+            padding: var(--spacing-xl) var(--spacing-md);
+            margin-top: var(--spacing-xl);
+        }
+
+        footer .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        footer h4 {
+            margin-bottom: var(--spacing-md);
+            color: var(--secondary);
+        }
+
+        footer ul {
+            list-style: none;
+        }
+
+        footer li {
+            margin-bottom: var(--spacing-sm);
+        }
+
+        footer a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        footer a:hover,
+        footer a:focus {
+            color: var(--secondary);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: var(--spacing-md);
+            text-align: center;
+            color: #999;
+        }
+
+        /* Accessibility */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: var(--primary);
+            color: white;
+            padding: 8px;
+            text-decoration: none;
+            z-index: 100;
+        }
+
+        .skip-link:focus {
+            top: 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            :root {
+                --spacing-lg: 2rem;
+                --spacing-xl: 2.5rem;
+            }
+
+            nav ul {
+                gap: var(--spacing-sm);
+            }
+
+            .features, .products, .testimonials {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Lazy loading image placeholder */
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Navigation -->
+    <nav>
+        <ul class="container">
+            <li><a href="#home">Khan Cloth</a></li>
+            <li><a href="#products">Products</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#testimonials">Reviews</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Header -->
+    <header id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Timeless Elegance in Every Thread</h1>
+                <p>Discover authentic Khan cloth featuring traditional craftsmanship and contemporary designs. Elevate your wardrobe with premium quality fabrics.</p>
+                <div>
+                    <button>Shop Now</button>
+                    <button class="secondary">Learn More</button>
+                </div>
+            </div>
+            <img src="https://images.unsplash.com/photo-1566150905458-1bf049841aea?w=600&h=600&fit=crop" alt="Premium fabric texture showcase" class="hero-image">
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="main-content">
+        <!-- Features Section -->
+        <section id="about">
+            <div class="container">
+                <h2>Why Choose Khan Cloth?</h2>
+                <div class="features">
+                    <article class="feature-card">
+                        <h3>Premium Quality</h3>
+                        <p>Handpicked fabrics sourced from master weavers with generations of expertise. Every thread tells a story of excellence and dedication.</p>
+                    </article>
+                    <article class="feature-card">
+                        <h3>Authentic Craftsmanship</h3>
+                        <p>Traditional weaving techniques combined with modern design sensibilities. Supporting artisans and preserving cultural heritage.</p>
+                    </article>
+                    <article class="feature-card">
+                        <h3>Sustainable Practices</h3>
+                        <p>Eco-friendly production methods using natural fibers. Committed to environmental responsibility and ethical sourcing.</p>
+                    </article>
+                    <article class="feature-card">
+                        <h3>Global Reach</h3>
+                        <p>Shipping worldwide with fast delivery. Our collection reaches fashion enthusiasts and designers across continents.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Products Section -->
+        <section id="products">
+            <div class="container">
+                <h2>Featured Collections</h2>
+                <div class="products">
+                    <article class="product-card">
+                        <img src="https://images.unsplash.com/photo-1595925621993-d2fcdb36813d?w=400&h=300&fit=crop" alt="Silk collection fabric" class="product-image">
+                        <div class="product-info">
+                            <h3>Silk Collection</h3>
+                            <p>Luxurious silk fabrics with intricate patterns. Perfect for formal wear and special occasions.</p>
+                            <button>View Collection</button>
+                        </div>
+                    </article>
+
+                    <article class="product-card">
+                        <img src="https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=400&h=300&fit=crop" alt="Cotton essentials fabric" class="product-image">
+                        <div class="product-info">
+                            <h3>Cotton Essentials</h3>
+                            <p>Comfortable everyday cotton. Breathable and versatile for all seasons and occasions.</p>
+                            <button>View Collection</button>
+                        </div>
+                    </article>
+
+                    <article class="product-card">
+                        <img src="https://images.unsplash.com/photo-1591876372261-38c2d3830969?w=400&h=300&fit=crop" alt="Linen blends fabric" class="product-image">
+                        <div class="product-info">
+                            <h3>Linen Blends</h3>
+                            <p>Natural linen blend collection with sophisticated textures. Ideal for contemporary fashion.</p>
+                            <button>View Collection</button>
+                        </div>
+                    </article>
+
+                    <article class="product-card">
+                        <img src="https://images.unsplash.com/photo-1595895917133-899659ad1e7e?w=400&h=300&fit=crop" alt="Handwoven patterns fabric" class="product-image">
+                        <div class="product-info">
+                            <h3>Handwoven Patterns</h3>
+                            <p>Artisan-designed patterns with cultural significance. Limited edition pieces that stand out.</p>
+                            <button>View Collection</button>
+                        </div>
+                    </article>
+
+                    <article class="product-card">
+                        <img src="https://images.unsplash.com/photo-1589292503142-ed2bca1d9aa1?w=400&h=300&fit=crop" alt="Ethnic fusion fabric" class="product-image">
+                        <div class="product-info">
+                            <h3>Ethnic Fusion</h3>
+                            <p>Modern takes on traditional designs. Blending heritage with contemporary aesthetics.</p>
+                            <button>View Collection</button>
+                        </div>
+                    </article>
+
+                    <article class="product-card">
+                        <img src="https://images.unsplash.com/photo-1591876370769-c3e0b3e15a5e?w=400&h=300&fit=crop" alt="Luxury textures fabric" class="product-image">
+                        <div class="product-info">
+                            <h3>Luxury Textures</h3>
+                            <p>Premium fabric textures for discerning customers. Exceptional quality and finish in every piece.</p>
+                            <button>View Collection</button>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section id="testimonials">
+            <div class="container">
+                <h2>Customer Stories</h2>
+                <div class="testimonials">
+                    <article class="testimonial">
+                        <p>"Khan Cloth fabrics are exceptional. The quality and attention to detail are unmatched. I've recommended them to all my fashion designer friends."</p>
+                        <div class="testimonial-author">— Sarah Mitchell, Fashion Designer</div>
+                    </article>
+
+                    <article class="testimonial">
+                        <p>"The craftsmanship is evident in every thread. These are not just fabrics; they're works of art. Worth every penny!"</p>
+                        <div class="testimonial-author">— Rajesh Kumar, Interior Designer</div>
+                    </article>
+
+                    <article class="testimonial">
+                        <p>"Finally found a supplier that values quality and sustainability. Khan Cloth aligns with my brand values perfectly."</p>
+                        <div class="testimonial-author">— Emma Rodriguez, Boutique Owner</div>
+                    </article>
+
+                    <article class="testimonial">
+                        <p>"The variety is impressive, and the customer service is outstanding. They helped me find the perfect fabric for my project."</p>
+                        <div class="testimonial-author">— Ahmed Hassan, Tailor</div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action -->
+        <section class="cta-section">
+            <div class="container">
+                <h2>Ready to Transform Your Style?</h2>
+                <p>Join thousands of satisfied customers who've discovered the Khan Cloth difference. Start your journey to premium quality fabrics today.</p>
+                <button>Shop Our Collection</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <section>
+                <h4>About Khan Cloth</h4>
+                <p>Leading provider of premium traditional and contemporary fabrics. Celebrating craftsmanship, sustainability, and timeless elegance since 2010.</p>
+            </section>
+            <section>
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#products">Shop</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#testimonials">Testimonials</a></li>
+                    <li><a href="#">Sustainability</a></li>
+                    <li><a href="#">Blog</a></li>
+                </ul>
+            </section>
+            <section>
+                <h4>Customer Service</h4>
+                <ul>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Shipping Info</a></li>
+                    <li><a href="#">Returns</a></li>
+                    <li><a href="#">Size Guide</a></li>
+                </ul>
+            </section>
+            <section>
+                <h4>Connect With Us</h4>
+                <ul>
+                    <li><a href="#">Facebook</a></li>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">Pinterest</a></li>
+                    <li><a href="#">Twitter</a></li>
+                </ul>
+            </section>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Khan Cloth. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+        </div>
+    </footer>
+
+    <!-- Deferred external JavaScript -->
+    <script defer src="script.js"></script>
+</body>
+</html>
